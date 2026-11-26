@@ -12,9 +12,14 @@ change in `openspec/changes/`.
 ### Binding decisions
 - **Charts are independent.** Each lives in `charts/<name>/` and stands alone; a block touches one chart
   unless the change's `design.md` says otherwise.
-- **The CHANGELOG owns the version.** The release workflow rewrites `version:` in `Chart.yaml` from the
-  top `## [x.y.z]` heading of the chart's `CHANGELOG.md`. Never hand-edit `version:`; record changes under
-  `## [Unreleased]`. (`charts/outline` has no CHANGELOG, so the workflow skips it.)
+- **release-please owns versions and CHANGELOGs.** Never hand-edit a chart's `version:` or its
+  `CHANGELOG.md`. On every push to `main`, release-please reads the Conventional Commits since the chart's
+  last tag (scoped to `charts/<name>/`) and opens a per-chart release PR that bumps `Chart.yaml` and
+  prepends the CHANGELOG; merging that PR tags `<chart>-<version>` and publishes it (see `## Releasing`).
+- **Squash merges, conventional PR titles.** The squash commit message is the PR title, and the `PR title`
+  check enforces `<type>(<scope>)!: <description>`. Types that release: `feat` (minor; patch while a chart
+  is below 1.0), `fix`/`perf` (patch), `!` or a `BREAKING CHANGE:` footer (major; minor below 1.0).
+  `docs`, `style`, `refactor`, `test`, `build`, `ci`, `chore` do not release.
 - **Tests are helm-unittest suites** in `templates/tests/*.yaml`; a template change ships with a suite
   asserting rendered output.
 - **`charts/outline` is a fork** of the archived lrstanley/helm-charts outline chart. Keep divergence
@@ -22,12 +27,22 @@ change in `openspec/changes/`.
 - **No secrets in the repo.** Credentials in values, examples, tests and docs are placeholders only
   (`__snapshot__/` is gitignored).
 
+### Releasing
+- A chart ships when its release PR (`chore(main): release <chart> <version>`) is merged. The `publish` job
+  then packages it, attaches the `.tgz` to the release-please GitHub release and updates the `gh-pages` index.
+  Release PRs are created with `GITHUB_TOKEN`, so CI does not run on them.
+- **Release candidates:** in `release-please-config.json` set, for that chart's package,
+  `"versioning": "prerelease"`, `"prerelease": true`, `"prerelease-type": "rc.0"` (via a normal PR). Releases
+  then go `X.Y.Z-rc.0`, `-rc.1`, ... and are GitHub pre-releases; install with `helm install --devel` or an
+  exact `--version`. Set `"prerelease": false` to graduate to `X.Y.Z`. A chart in the rc channel cannot ship a
+  stable hotfix until it is graduated.
+
 ### Hazards
 - **Render across value combinations:** defaults, optional features/subcharts off, Ingress vs HTTPRoute;
   guard optional blocks, `required` for must-set values.
 - **Upgrade safety:** generated credentials (`lookup`) must be stable across `helm upgrade`; watch immutable
   fields (selectors, PVC specs, Jobs), renamed resources, changed `fullname`.
-- **values.yaml compatibility:** renamed/removed keys are breaking: CHANGELOG entry + deprecation path;
+- **values.yaml compatibility:** renamed/removed keys are breaking: mark the commit/PR `feat!:` (or a `BREAKING CHANGE:` footer) + deprecation path;
   new keys default so existing installs render unchanged.
 - **Selector labels** from `_helpers.tpl` match across Deployment/Service/PDB/NetworkPolicy and never
   include version-varying values.

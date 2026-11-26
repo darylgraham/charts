@@ -20,8 +20,8 @@ The Product Owner chose not to run the spike (the dry run needed running the npm
 
 ## 5. Documentation
 
-- [ ] 5.1 Update `CLAUDE.md`: replace the "CHANGELOG owns the version" decision with the release-please flow (never hand-edit `version:` or CHANGELOGs; release by merging the release PR), record the squash-merge and PR-title rule, how to mark a breaking change (`feat!:` / `BREAKING CHANGE:`, including values renames and selector changes), and the rc channel procedure; verify `grep -n 'Unreleased' CLAUDE.md` finds no remaining instruction to edit `[Unreleased]`
-- [ ] 5.2 Add a short "Releasing" section to the root `README.md` (commit types -> bump, release PR, rc channel, `helm search repo --devel`) and verify the documented commands against the release-please and chart-releaser docs/CLI help
+- [x] 5.1 Update `CLAUDE.md`: replace the "CHANGELOG owns the version" decision with the release-please flow (never hand-edit `version:` or CHANGELOGs; release by merging the release PR), record the squash-merge and PR-title rule, how to mark a breaking change (`feat!:` / `BREAKING CHANGE:`, including values renames and selector changes), and the rc channel procedure; verify `grep -n 'Unreleased' CLAUDE.md` finds no remaining instruction to edit `[Unreleased]`
+- [x] 5.2 Add a short "Releasing" section to the root `README.md` (commit types -> bump, release PR, rc channel, `helm search repo --devel`) and verify the documented commands against the release-please and chart-releaser docs/CLI help
 
 ## 6. Prove it on GitHub
 
