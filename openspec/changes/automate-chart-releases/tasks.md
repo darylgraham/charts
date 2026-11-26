@@ -15,8 +15,8 @@ The Product Owner chose not to run the spike (the dry run needed running the npm
 
 ## 4. Conventional-title enforcement
 
-- [ ] 4.1 Add `.github/workflows/pr-title.yml` (`pull_request` events `opened edited synchronize reopened`, `permissions: pull-requests: read`, SHA-pinned `amannn/action-semantic-pull-request`, allowed types from design decision 7); verify the file parses and the PR for this change passes it
-- [ ] 4.2 Set `commit-message: { prefix: ci }` for the `github-actions` ecosystem in `.github/dependabot.yml` and verify it parses and the prefix key is present
+- [x] 4.1 Add `.github/workflows/pr-title.yml` (`pull_request` events `opened edited synchronize reopened`, `permissions: pull-requests: read`, SHA-pinned `amannn/action-semantic-pull-request`, allowed types from design decision 7); verify the file parses, has no `pull_request_target`, and pins the action to a 40-char SHA (that the PR for this change passes it is checked in 6.2)
+- [x] 4.2 Set `commit-message: { prefix: ci }` for the `github-actions` ecosystem in `.github/dependabot.yml` and verify it parses and the prefix key is present
 
 ## 5. Documentation
 
@@ -25,8 +25,8 @@ The Product Owner chose not to run the spike (the dry run needed running the npm
 
 ## 6. Prove it on GitHub
 
-- [ ] 6.1 **Needs human confirmation.** Product Owner restricts the `protect-main` ruleset's allowed merge methods to squash only (Settings -> Rules); verify with `gh api repos/darylgraham/charts/rulesets/17866777 --jq '.rules[]|select(.type=="pull_request").parameters.allowed_merge_methods'` returning only `squash`
-- [ ] 6.2 Open the PR for this change (title `ci: automate chart releases with release-please`), verify `CI` and `PR title` are green, merge it after the Product Owner's confirmation, then verify the `Release Charts` run on `main` succeeds, creates no release (a `ci:` change), and that no release PR is opened
+- [ ] 6.1 **Needs human confirmation.** Product Owner (a) restricts the `protect-main` ruleset's allowed merge methods to squash only (Settings -> Rules) and (b) sets the repo's squash-merge default commit message to "Pull request title" (Settings -> General -> Pull Requests; otherwise a single-commit PR is squashed with its commit message, not the checked title). Verify (a) with `gh api repos/darylgraham/charts/rulesets/17866777 --jq '.rules[]|select(.type=="pull_request").parameters.allowed_merge_methods'` returning only `squash`, and (b) with `gh api repos/darylgraham/charts --jq .squash_merge_commit_title` returning `PR_TITLE`
+- [ ] 6.2 Open the PR for this change (title `ci: automate chart releases with release-please`), verify `CI` and `PR title` are green (this is the check that the PR passes the title workflow from 4.1), merge it after the Product Owner's confirmation, then verify the `Release Charts` run on `main` succeeds, creates no release (a `ci:` change), and that no release PR is opened
 - [ ] 6.3 **Needs human confirmation.** With a real `fix(<chart>): ...` PR chosen by the Product Owner, verify the release PR appears with the expected patch version and a generated CHANGELOG entry in the right place (this is the first check of the CHANGELOG normalisation, 2.2); after the Product Owner merges the release PR verify the tag, the GitHub release with its `.tgz` asset (the first live check of `cr upload --replace-existing`), the `gh-pages` index (`helm repo update && helm search repo darylgraham`) and a re-run of the workflow succeeding without changes
 - [ ] 6.4 Verify a bad PR title is rejected (open a draft PR titled `update stuff`, confirm `PR title` fails, then close it)
 
