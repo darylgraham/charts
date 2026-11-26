@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "separate-pull-requests": true,
+  "include-component-in-tag": true,
+  "include-v-in-tag": false,
+  "tag-separator": "-",
+  "packages": {
+    "charts/home-information": {
+      "release-type": "helm",
+      "component": "home-information",
+      "bump-minor-pre-major": true,
+      "bump-patch-for-minor-pre-major": true
+    },
+    "charts/outline": {
+      "release-type": "helm",
+      "component": "outline"
+    },
+    "charts/prometheus-pve-exporter": {
+      "release-type": "helm",
+      "component": "prometheus-pve-exporter",
+      "bump-minor-pre-major": true,
+      "bump-patch-for-minor-pre-major": true
+    }
+  }
+}

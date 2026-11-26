@@ -6,8 +6,8 @@ The Product Owner chose not to run the spike (the dry run needed running the npm
 
 ## 2. release-please config and CHANGELOG adoption
 
-- [ ] 2.1 Add `release-please-config.json` (three packages, `helm` type, tag settings from design decisions 2 and 5, no prerelease) and `.release-please-manifest.json` seeded with 0.1.2, 1.10.0, 0.1.0; verify both parse as JSON, the config validates against release-please's published JSON schema (`schemas/config.json` in the release-please repo), and every package path exists with a `Chart.yaml`
-- [ ] 2.2 Normalise `charts/home-information/CHANGELOG.md` and `charts/prometheus-pve-exporter/CHANGELOG.md` (remove the stale `## [Unreleased]` heading so generated entries sit under the title; keep all history); verify `git diff` shows only that removal
+- [x] 2.1 Add `release-please-config.json` (three packages, `helm` type, tag settings from design decisions 2 and 5, no prerelease) and `.release-please-manifest.json` seeded with 0.1.2, 1.10.0, 0.1.0; verify both parse as JSON, the config validates against release-please's published JSON schema (`schemas/config.json` in the release-please repo), and every package path exists with a `Chart.yaml`
+- [x] 2.2 Normalise `charts/home-information/CHANGELOG.md` and `charts/prometheus-pve-exporter/CHANGELOG.md` (remove the stale `## [Unreleased]` heading so generated entries sit under the title; keep all history); verify `git diff` shows only that removal
 
 ## 3. Release workflow
 
