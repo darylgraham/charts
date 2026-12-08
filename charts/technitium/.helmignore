@@ -21,3 +21,5 @@
 .idea/
 *.tmproj
 .vscode/
+# Unit test suites (templates/tests) are not part of the package.
+tests

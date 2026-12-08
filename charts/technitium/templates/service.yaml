@@ -28,13 +28,13 @@ metadata:
   labels:
     {{- include "technitium.labels" . | nindent 4 }}
     app.kubernetes.io/component: web
-    {{- with include "technitium.serviceExtraLabels" (dict "root" . "labels" .Values.service.web.labels) | trim }}
+{{- with include "technitium.serviceExtraLabels" (dict "root" . "labels" .Values.service.web.labels) | trim }}
     {{- . | nindent 4 }}
-    {{- end }}
-  {{- with .Values.service.web.annotations }}
+{{- end }}
+{{- with .Values.service.web.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}
-  {{- end }}
+{{- end }}
 spec:
   type: {{ .Values.service.web.type | default "ClusterIP" }}
   selector:
@@ -44,25 +44,25 @@ spec:
       port: {{ .Values.ports.webHttp | default 5380 }}
       targetPort: web-ui-http
       protocol: TCP
-    {{- if eq (include "technitium.httpsEnabled" .) "true" }}
+{{- if eq (include "technitium.httpsEnabled" .) "true" }}
     - name: web-ui-https
       port: {{ .Values.ports.webHttps | default 53443 }}
       targetPort: web-ui-https
       protocol: TCP
-    {{- end }}
-    {{- if .Values.ports.dohHttpProxy.enabled }}
+{{- end }}
+{{- if .Values.ports.dohHttpProxy.enabled }}
     - name: doh-proxy-http
       port: 80
       targetPort: doh-proxy-http
       protocol: TCP
-    {{- end }}
-    {{- if .Values.ports.dohProxy.enabled }}
+{{- end }}
+{{- if .Values.ports.dohProxy.enabled }}
     - name: doh-proxy
       port: 8053
       targetPort: doh-proxy
       protocol: TCP
-    {{- end }}
-    {{- if .Values.cluster.enabled }}
+{{- end }}
+{{- if .Values.cluster.enabled }}
     # Cluster mode (issue #3): this Service's ClusterIP is the node address
     # registered with Technitium, so peers send the HTTPS API, NOTIFY and
     # AXFR/IXFR here. Replies to peers leave from the pod IP, which the
@@ -75,7 +75,7 @@ spec:
       port: 53
       targetPort: dns-tcp
       protocol: TCP
-    {{- end }}
+{{- end }}
 ---
 apiVersion: v1
 kind: Service
@@ -84,18 +84,18 @@ metadata:
   labels:
     {{- include "technitium.labels" . | nindent 4 }}
     app.kubernetes.io/component: dns
-    {{- with include "technitium.serviceExtraLabels" (dict "root" . "labels" .Values.service.dns.labels) | trim }}
+{{- with include "technitium.serviceExtraLabels" (dict "root" . "labels" .Values.service.dns.labels) | trim }}
     {{- . | nindent 4 }}
-    {{- end }}
-  {{- with .Values.service.dns.annotations }}
+{{- end }}
+{{- with .Values.service.dns.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}
-  {{- end }}
+{{- end }}
 spec:
   type: {{ .Values.service.dns.type | default "LoadBalancer" }}
-  {{- if .Values.service.dns.externalTrafficPolicy }}
+{{- if .Values.service.dns.externalTrafficPolicy }}
   externalTrafficPolicy: {{ .Values.service.dns.externalTrafficPolicy }}
-  {{- end }}
+{{- end }}
   selector:
     {{- include "technitium.selectorLabels" . | nindent 4 }}
   ports:
@@ -107,36 +107,36 @@ spec:
       port: 53
       targetPort: dns-tcp
       protocol: TCP
-    {{- if .Values.ports.doq.enabled }}
+{{- if .Values.ports.doq.enabled }}
     - name: doq-udp
       port: 853
       targetPort: doq-udp
       protocol: UDP
-    {{- end }}
-    {{- if .Values.ports.dot.enabled }}
+{{- end }}
+{{- if .Values.ports.dot.enabled }}
     - name: dot-tcp
       port: 853
       targetPort: dot-tcp
       protocol: TCP
-    {{- end }}
-    {{- if .Values.ports.doh3.enabled }}
+{{- end }}
+{{- if .Values.ports.doh3.enabled }}
     - name: doh3-udp
       port: 443
       targetPort: doh3-udp
       protocol: UDP
-    {{- end }}
-    {{- if .Values.ports.doh.enabled }}
+{{- end }}
+{{- if .Values.ports.doh.enabled }}
     - name: doh-tcp
       port: 443
       targetPort: doh-tcp
       protocol: TCP
-    {{- end }}
-    {{- if .Values.ports.dhcp.enabled }}
+{{- end }}
+{{- if .Values.ports.dhcp.enabled }}
     - name: dhcp
       port: 67
       targetPort: dhcp
       protocol: UDP
-    {{- end }}
+{{- end }}
 {{- /*
   Shared DNS front for a Technitium cluster (issue #3), rendered by the
   primary release only. It selects the pods of every release in this
@@ -153,9 +153,9 @@ metadata:
   labels:
     {{- include "technitium.labels" . | nindent 4 }}
     app.kubernetes.io/component: cluster-dns
-    {{- with include "technitium.serviceExtraLabels" (dict "root" . "labels" $front.labels) | trim }}
+  {{- with include "technitium.serviceExtraLabels" (dict "root" . "labels" $front.labels) | trim }}
     {{- . | nindent 4 }}
-    {{- end }}
+  {{- end }}
   {{- with $front.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}

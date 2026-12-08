@@ -33,15 +33,15 @@ data:
   bootstrap.sh: |
     {{- .Files.Get "files/bootstrap.sh" | nindent 4 }}
   zones: |
-    {{- range .Values.bootstrap.zones }}
+  {{- range .Values.bootstrap.zones }}
     {{- if kindIs "string" . }}
     {{ . }} Primary
     {{- else }}
     {{ required "bootstrap.zones[].name is required" .name }} {{ .type | default "Primary" }}
     {{- end }}
-    {{- end }}
+  {{- end }}
   reverse-zones: |
-    {{- range .Values.bootstrap.reverseZones }}
+  {{- range .Values.bootstrap.reverseZones }}
     {{ . }}
-    {{- end }}
+  {{- end }}
 {{- end }}
