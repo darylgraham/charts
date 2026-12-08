@@ -30,6 +30,12 @@ The Product Owner chose not to run the spike (the dry run needed running the npm
 - [x] 6.3 **Needs human confirmation.** With a real `fix(<chart>): ...` PR chosen by the Product Owner, verify the release PR appears with the expected patch version and a generated CHANGELOG entry in the right place (this is the first check of the CHANGELOG normalisation, 2.2); after the Product Owner merges the release PR verify the tag, the GitHub release with its `.tgz` asset (the first live check of `cr upload --replace-existing`), the `gh-pages` index (`helm repo update && helm search repo darylgraham`) and a re-run of the workflow succeeding without changes
 - [x] 6.4 Verify a bad PR title is rejected (open a draft PR titled `update stuff`, confirm `PR title` fails, then close it)
 
+## 7. Review fixes: release docs
+
+- [x] 7.1 `CLAUDE.md` and `README.md`: a new chart must be added to `release-please-config.json` and `.release-please-manifest.json`, or it never releases
+- [x] 7.2 `README.md`: record the repo settings releasing depends on (Actions allow-list, Actions allowed to create PRs); `CLAUDE.md` points to it
+- [x] 7.3 `CLAUDE.md`: release PR runs are held for approval (optional), rather than "CI does not run"
+
 ## Workflow follow-up
 
 - Archive the change once 6.1-6.4 are confirmed.
