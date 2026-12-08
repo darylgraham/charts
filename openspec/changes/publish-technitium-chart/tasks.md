@@ -7,8 +7,8 @@
 
 ## 2. Documentation and licence
 
-- [ ] 2.1 Add `charts/technitium/LICENSE` from the template headers; verify it is in the packaged chart
-- [ ] 2.2 Write the chart `README.md` (provenance, install, admin password, configuration, clustering warning ahead of clustering instructions) and set `Chart.yaml` `home`; verify every top-level `values.yaml` key is covered, each YAML snippet renders, and `LINT_EXIT:0`
+- [x] 2.1 Add `charts/technitium/LICENSE` from the template headers; verify it is in the packaged chart
+- [x] 2.2 Write the chart `README.md` (provenance, install, admin password, configuration, clustering warning ahead of clustering instructions) and set `Chart.yaml` `home`; verify every top-level `values.yaml` key is covered, each YAML snippet renders, and `LINT_EXIT:0`
 
 ## 3. Release registration
 

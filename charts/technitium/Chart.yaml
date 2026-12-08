@@ -3,7 +3,7 @@ appVersion: 15.6.2
 description: A Helm chart for deploying Technitium DNS Server on Kubernetes, providing
   recursive DNS resolution, blocklists, DoH/DoT/DoQ encrypted protocols, and a web-based
   management console.
-home: https://github.com/Bugs5382/helm-technitium-chart
+home: https://technitium.com/dns/
 icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/technitium.png
 maintainers:
 - email: sfroebel@therabbithole.com
