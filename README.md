@@ -59,4 +59,12 @@ Versions are decided by the pipeline from [Conventional Commits](https://www.con
 
 Mark a change as breaking if it renames or removes a `values.yaml` key, changes a selector or immutable field, or otherwise needs action from existing users.
 
+**Adding a chart.** Add a package for `charts/<name>` to `release-please-config.json` (`"release-type": "helm"`, `"component": "<name>"`, plus `bump-minor-pre-major` and `bump-patch-for-minor-pre-major` below 1.0) and its `Chart.yaml` version to `.release-please-manifest.json`. A chart missing from these never releases, and nothing warns you. Check the version on its first release PR before merging.
+
+**Repository settings.** Releasing depends on these, which are not stored in the repo:
+
+- Settings -> Actions -> General allows GitHub Actions to create pull requests.
+- The Actions allow-list there permits the third-party actions in `.github/workflows/`, including `googleapis/release-please-action@*` and `amannn/action-semantic-pull-request@*`. A blocked action shows as `startup_failure`.
+- Pull requests are squash-merged only, with the PR title as the commit title and a blank message.
+
 **Release candidates.** A chart can publish `X.Y.Z-rc.N` versions by setting `"versioning": "prerelease"`, `"prerelease": true` and `"prerelease-type": "rc.0"` for its package in `release-please-config.json`; set `"prerelease": false` to graduate to `X.Y.Z`. Install one with `helm install --devel` or an exact `--version`.

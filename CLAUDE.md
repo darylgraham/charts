@@ -30,7 +30,12 @@ change in `openspec/changes/`.
 ### Releasing
 - A chart ships when its release PR (`chore(main): release <chart> <version>`) is merged. The `publish` job
   then packages it, attaches the `.tgz` to the release-please GitHub release and updates the `gh-pages` index.
-  Release PRs are created with `GITHUB_TOKEN`, so CI does not run on them.
+  Release PRs are created with `GITHUB_TOKEN`, so their workflow runs wait for approval. Approving is optional:
+  no status check is required.
+- **New charts** need a package in `release-please-config.json` and a version in
+  `.release-please-manifest.json`; without both they never release, and nothing warns (see README `## Releasing`).
+- **Repo settings:** a new third-party action must be added to the Actions allow-list, or its workflow fails
+  with `startup_failure` (see README `## Releasing`).
 - **Release candidates:** in `release-please-config.json` set, for that chart's package,
   `"versioning": "prerelease"`, `"prerelease": true`, `"prerelease-type": "rc.0"` (via a normal PR). Releases
   then go `X.Y.Z-rc.0`, `-rc.1`, ... and are GitHub pre-releases; install with `helm install --devel` or an
