@@ -1,0 +1,5 @@
+{
+  "charts/home-information": "0.1.2",
+  "charts/outline": "1.10.0",
+  "charts/prometheus-pve-exporter": "0.1.0"
+}

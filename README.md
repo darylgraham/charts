@@ -13,10 +13,13 @@ helm repo update
 
 ## Charts
 
-| Chart | Description | Version |
-|-------|-------------|---------|
-| [home-information](charts/home-information/README.md) | Helm chart for deploying Home Information on Kubernetes | 0.1.0 |
-| [prometheus-pve-exporter](charts/prometheus-pve-exporter/README.md) | Helm chart for deploying prometheus-pve-exporter, a Prometheus exporter for Proxmox VE | 0.1.0 |
+| Chart | Description |
+|-------|-------------|
+| [home-information](charts/home-information/README.md) | Helm chart for deploying Home Information on Kubernetes |
+| [outline](charts/outline/README.md) | Helm chart for deploying Outline, a team knowledge base (a fork of the lrstanley chart) |
+| [prometheus-pve-exporter](charts/prometheus-pve-exporter/README.md) | Helm chart for deploying prometheus-pve-exporter, a Prometheus exporter for Proxmox VE |
+
+List the published versions with `helm search repo darylgraham` (add `--devel` to include release candidates).
 
 ## Development
 
@@ -38,3 +41,22 @@ make init
 ```bash
 make test
 ```
+
+## Releasing
+
+Versions are decided by the pipeline from [Conventional Commits](https://www.conventionalcommits.org/); never edit a chart's `version:` or `CHANGELOG.md` by hand.
+
+1. Open a PR whose **title** is a Conventional Commit, e.g. `fix(prometheus-pve-exporter): quote the target label`. PRs are squash-merged, so the title becomes the commit message (the `PR title` check enforces it).
+2. After the merge, release-please opens (or updates) a release PR per chart, `chore(main): release <chart> <version>`, with the bumped `Chart.yaml` and a generated changelog entry.
+3. Merge the release PR to publish: it creates the `<chart>-<version>` tag and GitHub release, attaches the package and updates the Helm index.
+
+| Commit | Release |
+|--------|---------|
+| `fix:`, `perf:` | patch |
+| `feat:` | minor (patch while a chart is below 1.0) |
+| `feat!:` or a `BREAKING CHANGE:` footer | major (minor while a chart is below 1.0) |
+| `docs:`, `ci:`, `chore:`, `test:`, `refactor:`, `style:`, `build:` | no release |
+
+Mark a change as breaking if it renames or removes a `values.yaml` key, changes a selector or immutable field, or otherwise needs action from existing users.
+
+**Release candidates.** A chart can publish `X.Y.Z-rc.N` versions by setting `"versioning": "prerelease"`, `"prerelease": true` and `"prerelease-type": "rc.0"` for its package in `release-please-config.json`; set `"prerelease": false` to graduate to `X.Y.Z`. Install one with `helm install --devel` or an exact `--version`.
