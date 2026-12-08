@@ -12,7 +12,7 @@
 
 ## 3. Release registration
 
-- [ ] 3.1 Add `charts/technitium` to `release-please-config.json` and `.release-please-manifest.json` (`0.6.1`) and a row to the root `README.md` chart table; verify both files parse with `jq`, the link resolves and `GATES_EXIT:0`
+- [x] 3.1 Add `charts/technitium` to `release-please-config.json` and `.release-please-manifest.json` (`0.6.1`) and a row to the root `README.md` chart table; verify both files parse with `jq`, the link resolves and `GATES_EXIT:0`
 
 ## 4. Verification
 
