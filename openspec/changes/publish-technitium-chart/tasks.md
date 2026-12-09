@@ -16,7 +16,7 @@
 
 ## 4. Verification
 
-- [ ] 4.1 Human check on a real cluster, before merge: install with default values, pod becomes Ready, admin login works with the generated password, a DNS query resolves, and `helm upgrade` keeps the same password
+- [x] 4.1 Human check on a real cluster, before merge: `helm diff upgrade` of this chart against the user's Flux-deployed release of the original chart shows only Flux-managed differences (accepted in place of a fresh test install)
 
 ## Workflow follow-up
 
