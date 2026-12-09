@@ -169,6 +169,11 @@ service:
   # Defaults to ClusterIP so it can be fronted by `ingress` with TLS.
   web:
     type: ClusterIP
+    # Optional. SingleStack, PreferDualStack or RequireDualStack. Unset leaves it to the cluster.
+    ipFamilyPolicy: ""
+    # Optional. Order matters, e.g. [IPv4, IPv6]. Two families need ipFamilyPolicy PreferDualStack or
+    # RequireDualStack, or Kubernetes rejects the Service. An existing Service's first family cannot be changed.
+    ipFamilies: []
     # Extra labels for the web Service only (merged over service.labels).
     labels: {}
     annotations: {}
@@ -176,6 +181,11 @@ service:
   # Defaults to LoadBalancer so DNS clients get a stable external IP.
   dns:
     type: LoadBalancer
+    # Optional. SingleStack, PreferDualStack or RequireDualStack. Unset leaves it to the cluster.
+    ipFamilyPolicy: ""
+    # Optional. Order matters, e.g. [IPv4, IPv6]. Two families need ipFamilyPolicy PreferDualStack or
+    # RequireDualStack, or Kubernetes rejects the Service. An existing Service's first family cannot be changed.
+    ipFamilies: []
     # Extra labels for the DNS Service only (merged over service.labels).
     labels: {}
     annotations: {}
@@ -366,6 +376,11 @@ cluster:
   frontService:
     enabled: false
     type: LoadBalancer
+    # Optional. SingleStack, PreferDualStack or RequireDualStack. Unset leaves it to the cluster.
+    ipFamilyPolicy: ""
+    # Optional. Order matters, e.g. [IPv4, IPv6]. Two families need ipFamilyPolicy PreferDualStack or
+    # RequireDualStack, or Kubernetes rejects the Service. An existing Service's first family cannot be changed.
+    ipFamilies: []
     labels: {}
     annotations: {}
     # Set to "Local" to preserve client source IPs.
