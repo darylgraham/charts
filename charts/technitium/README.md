@@ -78,7 +78,7 @@ See [values.yaml](values.yaml) for every key and its default.
 | `ports` | Web console ports, and which optional protocols (DoQ, DoT, DoH, DoH3, DoH proxy, DHCP) are exposed |
 | `serviceAccount` | Whether to create a ServiceAccount, its name and annotations |
 | `ingress` | Ingress for the web console |
-| `service` | Type, labels and annotations of the web and DNS Services |
+| `service` | Type, labels, annotations and IP families of the web and DNS Services |
 | `resources` | CPU and memory of the server container |
 | `automountServiceAccountToken` | Whether the server pod mounts a ServiceAccount token |
 | `enableServiceLinks` | Whether Service environment variables are injected into the server pod |
@@ -122,6 +122,22 @@ ingress:
           pathType: Prefix
           port: 5380
 ```
+
+### Dual-stack Services
+
+Leave these unset to let the cluster decide. To request dual-stack, set them per Service:
+
+```yaml
+service:
+  web:
+    ipFamilyPolicy: PreferDualStack
+  dns:
+    ipFamilyPolicy: PreferDualStack
+    ipFamilies: [IPv4, IPv6]
+```
+
+`cluster.frontService` takes the same two keys. Kubernetes does not allow changing the first family of an
+existing Service.
 
 ### Zones at startup
 

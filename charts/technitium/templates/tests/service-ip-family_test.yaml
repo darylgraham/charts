@@ -1,0 +1,107 @@
+suite: Service IP families
+release:
+  name: rel
+templates:
+  - service.yaml
+tests:
+  - it: sets no IP family fields by default
+    asserts:
+      - notExists:
+          path: spec.ipFamilyPolicy
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-web
+      - notExists:
+          path: spec.ipFamilies
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-web
+      - notExists:
+          path: spec.ipFamilyPolicy
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-dns
+      - notExists:
+          path: spec.ipFamilies
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-dns
+
+  - it: sets dual-stack on the DNS Service only
+    set:
+      service.dns.ipFamilyPolicy: PreferDualStack
+    asserts:
+      - equal:
+          path: spec.ipFamilyPolicy
+          value: PreferDualStack
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-dns
+      - notExists:
+          path: spec.ipFamilyPolicy
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-web
+
+  - it: sets the web Service independently
+    set:
+      service.web.ipFamilyPolicy: RequireDualStack
+    asserts:
+      - equal:
+          path: spec.ipFamilyPolicy
+          value: RequireDualStack
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-web
+      - notExists:
+          path: spec.ipFamilyPolicy
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-dns
+
+  - it: keeps the order of ipFamilies
+    set:
+      service.dns.ipFamilies:
+        - IPv6
+        - IPv4
+    asserts:
+      - equal:
+          path: spec.ipFamilies
+          value:
+            - IPv6
+            - IPv4
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-dns
+
+  - it: sets the cluster front Service
+    set:
+      cluster.enabled: true
+      cluster.domain: ns.example.local
+      cluster.podNetworks:
+        - 10.244.0.0/16
+      cluster.frontService.enabled: true
+      cluster.frontService.ipFamilyPolicy: PreferDualStack
+      cluster.frontService.ipFamilies:
+        - IPv4
+        - IPv6
+    asserts:
+      - equal:
+          path: spec.ipFamilyPolicy
+          value: PreferDualStack
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-cluster-dns
+      - equal:
+          path: spec.ipFamilies
+          value:
+            - IPv4
+            - IPv6
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-cluster-dns
+      - notExists:
+          path: spec.ipFamilyPolicy
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-dns
