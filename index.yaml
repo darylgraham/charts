@@ -91,4 +91,23 @@ entries:
     urls:
     - https://github.com/darylgraham/charts/releases/download/prometheus-pve-exporter-0.1.0/prometheus-pve-exporter-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-08T01:50:21.019233948Z"
+  technitium:
+  - apiVersion: v2
+    appVersion: 15.6.2
+    created: "2026-12-09T04:58:44.764355177Z"
+    description: A Helm chart for deploying Technitium DNS Server on Kubernetes, providing
+      recursive DNS resolution, blocklists, DoH/DoT/DoQ encrypted protocols, and a
+      web-based management console.
+    digest: 1a6168cffca22d3934983b664021ead02b46480cb636dd7a82ffcd003feabc33
+    home: https://technitium.com/dns/
+    icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/technitium.png
+    maintainers:
+    - email: sfroebel@therabbithole.com
+      name: Shane
+      url: https://github.com/Bugs5382
+    name: technitium
+    type: application
+    urls:
+    - https://github.com/darylgraham/charts/releases/download/technitium-0.6.2/technitium-0.6.2.tgz
+    version: 0.6.2
+generated: "2026-12-09T04:58:44.764366263Z"
