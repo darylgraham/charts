@@ -18,8 +18,14 @@
 
 - [x] 4.1 Human check on a real cluster, before merge: `helm diff upgrade` of this chart against the user's Flux-deployed release of the original chart shows only Flux-managed differences (accepted in place of a fresh test install)
 
+## 5. Review fixes: README accuracy
+
+- [x] 5.1 Correct the uninstall advice: `persistence.existingClaim` must name a claim the release did not create (naming the chart's own claim on upgrade deletes it), and a reinstall on kept data also needs the old password (`config.existingSecret`); verify the README says both
+- [x] 5.2 State that a release name containing `technitium` gives `<release>-...` resource names; verify against `helm template` for `technitium-primary`
+- [x] 5.3 Warn that with `bootstrap` zones set, a password changed in the web console must also be put in the admin Secret or the pod stops being Ready; verify against `files/bootstrap.sh` and `LINT_EXIT:0`
+
 ## Workflow follow-up
 
 - Open the PR as `feat(technitium): ...`; check the release PR proposes `0.6.2` before merging it.
-- Plan the clustering security fix as a separate change.
+- Plan the clustering security fix as a separate change; include the manual-join `NOTES.txt` bug (wrong Service name when the primary release name contains `technitium`, and an IP URL the join Job says is rejected).
 - Archive this change after the first release is published.

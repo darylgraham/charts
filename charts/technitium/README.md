@@ -37,7 +37,8 @@ Then reach the console at <http://127.0.0.1:5380> through:
 kubectl port-forward --namespace dns svc/technitium-web 5380:5380
 ```
 
-Resource names above assume the release is called `technitium`. For another release name they are
+Resource names above assume the release is called `technitium`. A release name that contains `technitium`
+is used as it is (`technitium-primary` gives `technitium-primary-admin`); any other gives
 `<release>-technitium-...`.
 
 The generated password is kept across `helm upgrade`. Tools that render with `helm template` (Argo CD, for
@@ -50,10 +51,20 @@ config:
   passwordKey: password
 ```
 
-### Uninstalling
+### Uninstalling and keeping data
 
-`helm uninstall` deletes the chart's volume claim and admin Secret, so zones and settings can be lost. Back
-them up first, or manage the claim yourself with `persistence.existingClaim`.
+`helm uninstall` deletes the volume claim and admin Secret that the chart created, so zones and settings can
+be lost. Back them up first.
+
+To keep data independent of the release, create a claim yourself and name it in
+`persistence.existingClaim` when you first install.
+
+> [!CAUTION]
+> Do not set `persistence.existingClaim` to the claim the chart created (`technitium-config-pvc`) on a
+> running release. The claim then leaves the chart's manifest, and the upgrade **deletes it**.
+
+Reinstalling onto existing data keeps the old admin password, while the chart would generate a new Secret
+that does not match. Keep the password in your own Secret with `config.existingSecret`.
 
 ## Configuration
 
@@ -84,6 +95,10 @@ See [values.yaml](values.yaml) for every key and its default.
 
 Settings under `config` reach the server as `DNS_SERVER_*` environment variables, which Technitium reads
 when it first creates its configuration. Change settings on an existing install in the web console.
+
+If you change the admin password in the console and have `bootstrap` zones configured, put the new password
+in the admin Secret too. Otherwise, at the next pod start the bootstrap container cannot log in, the pod
+never becomes Ready and the DNS Service stops sending it queries.
 
 Write switches under `config` as strings, for example:
 
