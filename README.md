@@ -18,6 +18,7 @@ helm repo update
 | [home-information](charts/home-information/README.md) | Helm chart for deploying Home Information on Kubernetes |
 | [outline](charts/outline/README.md) | Helm chart for deploying Outline, a team knowledge base (a fork of the lrstanley chart) |
 | [prometheus-pve-exporter](charts/prometheus-pve-exporter/README.md) | Helm chart for deploying prometheus-pve-exporter, a Prometheus exporter for Proxmox VE |
+| [technitium](charts/technitium/README.md) | Helm chart for deploying Technitium DNS Server (restored from the Bugs5382 chart) |
 
 List the published versions with `helm search repo darylgraham` (add `--devel` to include release candidates).
 

@@ -21,54 +21,54 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */}}
 {{- if and .Values.cluster.enabled .Values.cluster.autoJoin -}}
-{{- $name := default .Chart.Name .Values.nameOverride -}}
-{{- $isSecondary := ne (.Values.cluster.primaryReleaseName | toString) "" -}}
-{{- $cluster := .Values.cluster | default dict -}}
-{{- if and $isSecondary $cluster.primaryAdminSecretName (not (regexMatch "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$" $cluster.primaryAdminSecretName)) -}}
-{{- fail "cluster.primaryAdminSecretName must be a valid Kubernetes Secret name" -}}
-{{- end -}}
-{{- if and $isSecondary (not $cluster.primaryAdminPasswordKey) -}}
-{{- fail "cluster.primaryAdminPasswordKey must not be empty" -}}
-{{- end -}}
-{{- $primaryFull := "" -}}
-{{- if $isSecondary -}}
-{{/* Issue #61: match technitium.fullname when the primary release contains the chart name. */}}
-{{- if contains $name .Values.cluster.primaryReleaseName -}}
-{{- $primaryFull = .Values.cluster.primaryReleaseName | trunc 63 | trimSuffix "-" -}}
-{{- else -}}
-{{- $primaryFull = printf "%s-%s" .Values.cluster.primaryReleaseName $name | trunc 63 | trimSuffix "-" -}}
-{{- end -}}
-{{- end -}}
-{{- $podNetworks := .Values.cluster.podNetworks | default list -}}
-{{- if kindIs "string" $podNetworks -}}
-{{- $podNetworks = splitList "," $podNetworks -}}
-{{- end -}}
-{{- if and (not $isSecondary) (not $podNetworks) -}}
-{{- fail "cluster.podNetworks is required on the cluster primary: list the pod CIDR(s) of this Kubernetes cluster (e.g. 10.244.0.0/16) so nodes accept zone transfers and NOTIFY from each other's pod IPs" -}}
-{{- end -}}
-{{/*
-  Issue #3: each node is registered with Technitium at its release's web
-  Service ClusterIP, which stays the same across pod restarts. Technitium
-  expects node addresses to be static ("these IP addresses must be either
-  static or care must be taken to ensure that they do not change later").
-  Registering the pod IP broke the cluster on every restart.
+  {{- $name := default .Chart.Name .Values.nameOverride -}}
+  {{- $isSecondary := ne (.Values.cluster.primaryReleaseName | toString) "" -}}
+  {{- $cluster := .Values.cluster | default dict -}}
+  {{- if and $isSecondary $cluster.primaryAdminSecretName (not (regexMatch "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$" $cluster.primaryAdminSecretName)) -}}
+    {{- fail "cluster.primaryAdminSecretName must be a valid Kubernetes Secret name" -}}
+  {{- end -}}
+  {{- if and $isSecondary (not $cluster.primaryAdminPasswordKey) -}}
+    {{- fail "cluster.primaryAdminPasswordKey must not be empty" -}}
+  {{- end -}}
+  {{- $primaryFull := "" -}}
+  {{- if $isSecondary -}}
+    {{/* Issue #61: match technitium.fullname when the primary release contains the chart name. */}}
+    {{- if contains $name .Values.cluster.primaryReleaseName -}}
+      {{- $primaryFull = .Values.cluster.primaryReleaseName | trunc 63 | trimSuffix "-" -}}
+    {{- else -}}
+      {{- $primaryFull = printf "%s-%s" .Values.cluster.primaryReleaseName $name | trunc 63 | trimSuffix "-" -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $podNetworks := .Values.cluster.podNetworks | default list -}}
+  {{- if kindIs "string" $podNetworks -}}
+    {{- $podNetworks = splitList "," $podNetworks -}}
+  {{- end -}}
+  {{- if and (not $isSecondary) (not $podNetworks) -}}
+    {{- fail "cluster.podNetworks is required on the cluster primary: list the pod CIDR(s) of this Kubernetes cluster (e.g. 10.244.0.0/16) so nodes accept zone transfers and NOTIFY from each other's pod IPs" -}}
+  {{- end -}}
+  {{/*
+    Issue #3: each node is registered with Technitium at its release's web
+    Service ClusterIP, which stays the same across pod restarts. Technitium
+    expects node addresses to be static ("these IP addresses must be either
+    static or care must be taken to ensure that they do not change later").
+    Registering the pod IP broke the cluster on every restart.
 
-  Outbound AXFR and NOTIFY from a pod carry the pod IP as their source, not
-  the ClusterIP, so the primary also sets the cluster-wide settings
-  zoneTransferAllowedNetworks and notifyAllowedNetworks to
-  cluster.podNetworks. Technitium syncs those settings to every node.
+    Outbound AXFR and NOTIFY from a pod carry the pod IP as their source, not
+    the ClusterIP, so the primary also sets the cluster-wide settings
+    zoneTransferAllowedNetworks and notifyAllowedNetworks to
+    cluster.podNetworks. Technitium syncs those settings to every node.
 
-  ClusterIPs are resolved through cluster DNS, so the Job needs no
-  Kubernetes API access.
-*/}}
-{{/*
-  Install order note: when this is a secondary release, the primary release
-  (cluster.primaryReleaseName) must be installed first so its admin Secret
-  ({primary}-technitium-admin) exists. Otherwise the Job pod will sit in
-  CreateContainerConfigError until the Secret appears. We don't use a Helm
-  `lookup`-based fail here because `helm template`/`--dry-run` would trip it
-  even when the live cluster has the Secret.
-*/}}
+    ClusterIPs are resolved through cluster DNS, so the Job needs no
+    Kubernetes API access.
+  */}}
+  {{/*
+    Install order note: when this is a secondary release, the primary release
+    (cluster.primaryReleaseName) must be installed first so its admin Secret
+    ({primary}-technitium-admin) exists. Otherwise the Job pod will sit in
+    CreateContainerConfigError until the Secret appears. We don't use a Helm
+    `lookup`-based fail here because `helm template`/`--dry-run` would trip it
+    even when the live cluster has the Secret.
+  */}}
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -137,11 +137,11 @@ spec:
                 secretKeyRef:
                   name: {{ include "technitium.adminSecretName" . }}
                   key: {{ include "technitium.adminPasswordKey" . | quote }}
-            {{- if not $isSecondary }}
+  {{- if not $isSecondary }}
             - name: POD_NETWORKS
               value: {{ $podNetworks | join "," | nospace | quote }}
-            {{- end }}
-            {{- if $isSecondary }}
+  {{- end }}
+  {{- if $isSecondary }}
             - name: PRIMARY_SVC_NAME
               value: "{{ $primaryFull }}-web"
             - name: PRIMARY_HTTPS_PORT
@@ -153,7 +153,7 @@ spec:
                   key: {{ include "technitium.primaryAdminPasswordKey" . | quote }}
             - name: PRIMARY_TOTP
               value: {{ .Values.cluster.primaryNodeTotp | quote }}
-            {{- end }}
+  {{- end }}
           command: ["/bin/sh", "-c"]
           args:
             - |

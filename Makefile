@@ -55,9 +55,8 @@ lint:
 	echo "LINT_EXIT:$$code"; exit $$code
 
 # helmfmt checks one chart at a time, so loop. A check, never a rewrite.
-# charts/technitium is skipped until it is fixed up: it was imported unmodified from upstream.
 format:
-	@fail=0; for c in charts/*/; do [ $$c = charts/technitium/ ] && continue; helmfmt --check $$c || fail=1; done; \
+	@fail=0; for c in charts/*/; do helmfmt --check $$c || fail=1; done; \
 	echo "FORMAT_EXIT:$$fail"; exit $$fail
 
 # --- spec ----------------------------------------------------------------------

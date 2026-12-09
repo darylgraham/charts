@@ -20,6 +20,12 @@
       "component": "prometheus-pve-exporter",
       "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": true
+    },
+    "charts/technitium": {
+      "release-type": "helm",
+      "component": "technitium",
+      "bump-minor-pre-major": true,
+      "bump-patch-for-minor-pre-major": true
     }
   }
 }
