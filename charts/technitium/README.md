@@ -136,8 +136,9 @@ service:
     ipFamilies: [IPv4, IPv6]
 ```
 
-`cluster.frontService` takes the same two keys. Kubernetes does not allow changing the first family of an
-existing Service.
+`cluster.frontService` takes the same two keys. Listing two `ipFamilies` needs `ipFamilyPolicy` set to
+`PreferDualStack` or `RequireDualStack`; otherwise Kubernetes rejects the Service. Kubernetes does not allow
+changing the first family of an existing Service.
 
 ### Zones at startup
 

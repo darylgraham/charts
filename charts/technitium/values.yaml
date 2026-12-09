@@ -171,7 +171,8 @@ service:
     type: ClusterIP
     # Optional. SingleStack, PreferDualStack or RequireDualStack. Unset leaves it to the cluster.
     ipFamilyPolicy: ""
-    # Optional. Order matters, e.g. [IPv4, IPv6]. An existing Service's first family cannot be changed.
+    # Optional. Order matters, e.g. [IPv4, IPv6]. Two families need ipFamilyPolicy PreferDualStack or
+    # RequireDualStack, or Kubernetes rejects the Service. An existing Service's first family cannot be changed.
     ipFamilies: []
     # Extra labels for the web Service only (merged over service.labels).
     labels: {}
@@ -182,7 +183,8 @@ service:
     type: LoadBalancer
     # Optional. SingleStack, PreferDualStack or RequireDualStack. Unset leaves it to the cluster.
     ipFamilyPolicy: ""
-    # Optional. Order matters, e.g. [IPv4, IPv6]. An existing Service's first family cannot be changed.
+    # Optional. Order matters, e.g. [IPv4, IPv6]. Two families need ipFamilyPolicy PreferDualStack or
+    # RequireDualStack, or Kubernetes rejects the Service. An existing Service's first family cannot be changed.
     ipFamilies: []
     # Extra labels for the DNS Service only (merged over service.labels).
     labels: {}
@@ -376,7 +378,8 @@ cluster:
     type: LoadBalancer
     # Optional. SingleStack, PreferDualStack or RequireDualStack. Unset leaves it to the cluster.
     ipFamilyPolicy: ""
-    # Optional. Order matters, e.g. [IPv4, IPv6]. An existing Service's first family cannot be changed.
+    # Optional. Order matters, e.g. [IPv4, IPv6]. Two families need ipFamilyPolicy PreferDualStack or
+    # RequireDualStack, or Kubernetes rejects the Service. An existing Service's first family cannot be changed.
     ipFamilies: []
     labels: {}
     annotations: {}

@@ -105,3 +105,45 @@ tests:
         documentSelector:
           path: metadata.name
           value: rel-technitium-dns
+
+  - it: leaves the cluster front Service without IP families by default
+    set:
+      cluster.enabled: true
+      cluster.domain: ns.example.local
+      cluster.podNetworks:
+        - 10.244.0.0/16
+      cluster.frontService.enabled: true
+    asserts:
+      - notExists:
+          path: spec.ipFamilyPolicy
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-cluster-dns
+      - notExists:
+          path: spec.ipFamilies
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-cluster-dns
+
+  - it: does not copy the DNS Service settings to the cluster front Service
+    set:
+      cluster.enabled: true
+      cluster.domain: ns.example.local
+      cluster.podNetworks:
+        - 10.244.0.0/16
+      cluster.frontService.enabled: true
+      service.dns.ipFamilyPolicy: PreferDualStack
+      service.dns.ipFamilies:
+        - IPv4
+        - IPv6
+    asserts:
+      - notExists:
+          path: spec.ipFamilyPolicy
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-cluster-dns
+      - notExists:
+          path: spec.ipFamilies
+        documentSelector:
+          path: metadata.name
+          value: rel-technitium-cluster-dns
